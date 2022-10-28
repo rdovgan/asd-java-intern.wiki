@@ -1,5 +1,5 @@
-###Structure:
+## Structure:
 
-[[party]]
+[party](#party)
 
 #### party

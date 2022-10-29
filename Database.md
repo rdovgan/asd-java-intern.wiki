@@ -49,7 +49,7 @@
 
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
-| `id` | int | No | `auto_increment` | ID of `` table |
+| `id` | int | No | `auto_increment` | ID of `party` table |
 | `name` | varchar(45) | No | - | Name of the party (user, partner, company) |
 | `state` | varchar(15) | No | `Initial` | Status of current record (`Created`, `Final`, `Initial`, `Suspended`) |
 | `postal_address` | varchar(500) | Yes | `NULL` | Address of party (customer, PM, partner, company, agency) |

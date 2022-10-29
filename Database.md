@@ -42,7 +42,7 @@
 | `reservation_id` | int | No | - | Relation to [`reservation`](#reservation) record |
 | `channel_partner_id` | int | No | - | Relation to [`channel_partner`](#channel_partner) record |
 | `confirmation_id` | varchar(45) | No | - | Confirmation number from Channel side. Reservation's alternative ID in Channel Partner 's DB |
-| `created_date` | datetime | No | `NOW()` | Date and time when record was created |
+| `created_date` | datetime | No | `CURRENT_TIMESTAMP` | Date and time when record was created |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### party
@@ -142,16 +142,11 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `pending_transaction` table |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
+| `reservation_id` | int | No | - | Relation to [`reservation`](#reservation) record |
+| `partial_iin` | varchar(4) | Yes | `NULL` | Last four digits of processed credit card |
+| `charge_date` | datetime | No | - | Date and time when a payment will be processed by the payment gateway |
+| `charge_amount` | double | No | - | An amount remaining to be charged |
+| `status | varchar(15) | No | - | Status of pending transaction. `1` - Active, Transaction is waiting to be charged; `2` - Pending, Charge was made but not cleared; `3` - Cleared, Charge was made and was cleared; `4` - Failed, Charge was made but failed; `5` - Deleted, Transaction was deleted by Admin; `6` - Canceled, The reservation was canceled by the PMS |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### payment_gateway_provider
@@ -159,16 +154,10 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `payment_gateway_provider` table |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
+| `name` | varchar(25) | No | - | Name of gateway provider |
+| `fee` | double | No | `0` | Fee amount for payment processing  |
+| `autopay` | tinyint | No | `0` | Type of payment processing. `0` - Manual payment, `1` - Auto payment |
+| `support_split_payment` | tinyint | No | `0` | Defines if provider supports split payment. `0` - Full payment only, `1` - Support split payment |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### payment_transaction
@@ -176,32 +165,32 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `payment_transaction` table |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
+| `payment_provider` | int | No | - | Relation to [`payment_gateway_provider`](#payment_gateway_provider) record |
+| `created_date` | datetime | No | `CURRENT_TIMESTAMP` | Date and time when this row was created |
+| `reservation_id` | int | No | - | Relation to [`reservation`](#reservation) record |
+| `funds_holder` | tinyint | No | - | FundsHolder setting value at the time when reservation was processed |
+| `partial_iin` | varchar(4) | Yes | `NULL` | Last four digits of credit card used on payment processing |
+| `status` | varchar(15) | No | - | Status of payment processing from Gateway provider: (`Failed`, `Accepted`, `Declined`, `Confirmed`) |
+| `message` | varchar(1000) | Yes | `NULL` | Message from Gateway provider |
+| `partner_id` | int | Yes | `NULL` | Channel partner who provided the reservation. Relation to [`channel_partner`](#channel_partner) record |
+| `supplier_id` | int | Yes | `NULL` | Property manager who is the owner of product. Relation to [`party`](#party) record |
+| `currency` | varchar(3) | No | - | Currency that was used for transaction processing |
+| `total_commission` | double | Yes | `NULL` | Sum of all commissions for related reservation |
+| `partner_payment` | double | Yes | `NULL` | Channel partner commission amount |
+| `bp_payment` | double | Yes | `NULL` | BookingPal commission amount |
+| `credit_card_fee` | double | Yes | `NULL` | Commission amount for using the payment system |
+| `final_amount` | double | Yes | `NULL` | Total reservation amount. Equals to `reservation.quote` |
+| `charge_type` | varchar(15) | Yes | `NULL` | Type of transaction processing: `Full` – one payment; `Deposit` – first payment, split payment case; `Second` – second payment, split payment case; `Modification` – transaction update, when we need to charge more funds or refund something |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
-
 
 ### manager_to_channel
 
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
-| `id` | int | No | `auto_increment` | ID of `payment_transaction` table |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
-| `` |  |  |  |  |
+| `id` | int | No | `auto_increment` | ID of `manager_to_channel` table |
+| `property_manager_id` | int | No | - | Relation to [`property_manager_info`](#property_manager_info) record |
+| `channel_partner_id` | int | No | - | Relation to [`channel_partner`](#channel_partner) record |
+| `channel_partner_commission` | double | Yes | `NULL` | Specified Channel Partner's commission percent for linked PM |
+| `funds_holder` | tinyint | Yes | `NULL` | Specified *FundsHolder* setting for linked Channel partner and Property Manager |
+| `net_rate` | tinyint | Yes | `NULL` | Specified *NetRate* setting for linked Channel partner and Property Manager |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |

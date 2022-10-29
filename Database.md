@@ -57,7 +57,7 @@
 | `mobile_phone` | varchar(30) | Yes | `NULL` | Mobile phone |
 | `password` | varchar(255) | Yes | `NULL` | Hashed password for authentication |
 | `currency` | varchar(3) | Yes | `NULL` | Default currency for usage |
-| `user_type` | varchar(15) | Yes | `NULL` | Type of party record: `Administrator, `PropertyManager`, `ChannelPartner`, `Customer`, `PMS` |
+| `user_type` | varchar(15) | Yes | `NULL` | Type of party record: `Administrator`, `PropertyManager`, `ChannelPartner`, `Customer`, `PMS` |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### channel_partner
@@ -68,7 +68,7 @@
 | `party_id` | int | No | - | Relation to [`party`](#party) record |
 | `abbreviation` | varchar(6) | No | - | A short identifier of channel partner, three capital letters or more |
 | `channel_name` | varchar(45) | No | - | Channel's name |
-| `state` | carchar(15) | No | `Created` | Status of record: `Created`, `Suspended` `Initial` |
+| `state` | carchar(15) | No | `Created` | Status of record: `Created`, `Suspended`, `Initial` |
 | `commission` | double | Yes | `NULL` | Commission of Channel, Travel Agent or Agency |
 | `bp_commission` | double | No | `3.0` | Commission for reservation changed by BookingPal |
 | `funds_holder` | tinyint | No | `0` | Configuration for Channel if it will charge funds for reservation. `0` - is not Funds Holder, funds will charge someone else, `1` - is Funds Holder, will change the funds |

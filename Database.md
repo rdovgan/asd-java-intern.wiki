@@ -44,3 +44,97 @@
 | `confirmation_id` | varchar(45) | No | - | Confirmation number from Channel side. Reservation's alternative ID in Channel Partner 's DB |
 | `created_date` | datetime | No | `NOW()` | Date and time when record was created |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
+
+### party
+
+| Column | Type | Allow `NULL` | Default value | Description |
+| ------ | ---- | ------------ | ------------- | ----------- |
+| `id` | int | No | `auto_increment` | ID of `` table |
+| `name` | varchar(45) | No | - | Name of the party (user, partner, company) |
+| `state` | varchar(15) | No | `Initial` | Status of current record (`Created`, `Final`, `Initial`, `Suspended`) |
+| `postal_address` | varchar(500) | Yes | `NULL` | Address of party (customer, PM, partner, company, agency) |
+| `email_address` | varchar(100) | Yes | `NULL` | Email address of party |
+| `mobile_phone` | varchar(30) | Yes | `NULL` | Mobile phone |
+| `password` | varchar(255) | Yes | `NULL` | Hashed password for authentication |
+| `currency` | varchar(3) | Yes | `NULL` | Default currency for usage |
+| `user_type` | varchar(15) | Yes | `NULL` | Type of party record: `Administrator, `PropertyManager`, `ChannelPartner`, `Customer`, `PMS` |
+| `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
+
+### channel_partner
+
+| Column | Type | Allow `NULL` | Default value | Description |
+| ------ | ---- | ------------ | ------------- | ----------- |
+| `id` | int | No | `auto_increment` | ID of `channel_partner` table |
+| `party_id` | int | No | - | Relation to [`party`](#party) record |
+| `abbreviation` | varchar(6) | No | - | A short identifier of channel partner, three capital letters or more |
+| `channel_name` | varchar(45) | No | - | Channel's name |
+| `state` | carchar(15) | No | `Created` | Status of record: `Created`, `Suspended` `Initial` |
+| `commission` | double | Yes | `NULL` | Commission of Channel, Travel Agent or Agency |
+| `bp_commission` | double | No | `3.0` | Commission for reservation changed by BookingPal |
+| `funds_holder` | tinyint | No | `0` | Configuration for Channel if it will charge funds for reservation. `0` - is not Funds Holder, funds will charge someone else, `1` - is Funds Holder, will change the funds |
+| `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
+
+### property_manager_info
+
+| Column | Type | Allow `NULL` | Default value | Description |
+| ------ | ---- | ------------ | ------------- | ----------- |
+| `id` | int | No | `auto_increment` | ID of `property_manager_info` table |
+| `pm_id` | int | No | - | Relation to [`party`](#party) record |
+| `funds_holder` | tinyint | Yes | `NULL` | Configuration for PM if it will charge funds for reservation. `0` - is not Funds Holder, funds will charge someone else, `1` - is Funds Holder, will change the funds |
+| `number_of_payments` | tinyint | Yes | `NULL` | Defines payment type for each product for this PM: `1` - Full payment, `2` - Split payment (one or more payments for one reservation will be processed) |
+| `payment_amount` | double | Yes | `NULL` | First payment amount (flat or percent) that should be changed. Uses if Split payment is enabled |
+| `payment_type` | tinyint | Yes | `NULL` | Type of payment if Split payment was used. `1` - Percentage, `2` - Flat fee, `3` - Nights (Number of nights for split payment) |
+| `state` | varchar(15) | No | `Created` | Status of PM: `Created`, `Suspended`, `Initial` |
+| `commission` | double | Yes | `NULL` | Commission of Property manager |
+| `net_rate` | tinyint | No | `0` | Calculation setting to define if commission is included in base price. `0` - Rack rate, `1` - Net rate |
+| `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
+
+### product
+
+| Column | Type | Allow `NULL` | Default value | Description |
+| ------ | ---- | ------------ | ------------- | ----------- |
+| `id` | int | No | `auto_increment` | ID of `product` table |
+| `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
+
+### price
+
+| Column | Type | Allow `NULL` | Default value | Description |
+| ------ | ---- | ------------ | ------------- | ----------- |
+| `id` | int | No | `auto_increment` | ID of `price` table |
+| `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
+
+### fee
+
+| Column | Type | Allow `NULL` | Default value | Description |
+| ------ | ---- | ------------ | ------------- | ----------- |
+| `id` | int | No | `auto_increment` | ID of `fee` table |
+| `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
+
+### pending_transaction
+
+| Column | Type | Allow `NULL` | Default value | Description |
+| ------ | ---- | ------------ | ------------- | ----------- |
+| `id` | int | No | `auto_increment` | ID of `pending_transaction` table |
+| `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
+
+### payment_gateway_provider
+
+| Column | Type | Allow `NULL` | Default value | Description |
+| ------ | ---- | ------------ | ------------- | ----------- |
+| `id` | int | No | `auto_increment` | ID of `payment_gateway_provider` table |
+| `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
+
+### payment_transaction
+
+| Column | Type | Allow `NULL` | Default value | Description |
+| ------ | ---- | ------------ | ------------- | ----------- |
+| `id` | int | No | `auto_increment` | ID of `payment_transaction` table |
+| `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
+
+
+### manager_to_channel
+
+| Column | Type | Allow `NULL` | Default value | Description |
+| ------ | ---- | ------------ | ------------- | ----------- |
+| `id` | int | No | `auto_increment` | ID of `payment_transaction` table |
+| `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |

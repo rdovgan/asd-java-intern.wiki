@@ -11,9 +11,9 @@
 | `agent_id` | int | No | - | Relation to [`party`](#party) record, ID of Channel Partner's party record. It means who was initialised current reservation process (Portal or Channel) |
 | `customer_id` | int | No | - | Relation to [`party`](#party) record of customer (guest) who will rent a Product |
 | `product_id` | int | No | - | Relation to [`product`](#product) record (house or room to rent) |
-| `state` | varchar(15) | No | `Initial` | Status of record (`Initial`, `Confirmed`, `FullyPaid`, `Cancelled`) |
-| `from_date` | date | No | - | Date when booking starts |
-| `to_date` | date | No | - | Date when booking ends. This day will be available for another booking |
+| `state` | varchar(15) | No | `Initial` | State of record (`Initial`, `Confirmed`, `FullyPaid`, `Cancelled`) |
+| `from_date` | date | No | - | Date when booking starts (included) |
+| `to_date` | date | No | - | Date when booking ends (excluded). This day will be available for another booking |
 | `price` | double | No | - | NetRate price for current booking (without commissions, depends on settings) |
 | `quote` | double | No | - | Full price for reservation with all the commissions. It's the price the customer pays  |
 | `currency` | varchar(3) | No | - | Currency code of payment for reservation |
@@ -29,7 +29,7 @@
 | `entity_type` | varchar(15) | No | `Reservation` | Type of entity to which this record belongs (`Reservation`, `Payment`, `Modification`) |
 | `entity_id` | int | No | - | ID of entity to which this record belongs |
 | `name` | varchar(45) | No | - | Name of archived price record or calculation element |
-| `state` | varchar(15) | No | `Created` | Status of current record (`Created`, `Final`). `Created` means that current item is active, `Final` means that record was deleted (finalised) |
+| `state` | varchar(15) | No | `Created` | State of current record (`Created`, `Final`). `Created` means that current item is active, `Final` means that record was deleted (finalised) |
 | `type` | varchar(15) | Yes | `NULL` | Type of record. Can be `TAX`, `FEE`, `PRICE`, `INFO`, `COMMISSION` etc |
 | `value` | double | Yes | `NULL` | Value of record if applied |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
@@ -51,7 +51,7 @@
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `party` table |
 | `name` | varchar(45) | No | - | Name of the party (user, partner, company) |
-| `state` | varchar(15) | No | `Initial` | Status of current record (`Created`, `Final`, `Initial`, `Suspended`) |
+| `state` | varchar(15) | No | `Initial` | State of current record (`Created`, `Final`, `Initial`, `Suspended`) |
 | `postal_address` | varchar(500) | Yes | `NULL` | Address of party (customer, PM, partner, company, agency) |
 | `email_address` | varchar(100) | Yes | `NULL` | Email address of party |
 | `mobile_phone` | varchar(30) | Yes | `NULL` | Mobile phone |
@@ -68,7 +68,7 @@
 | `party_id` | int | No | - | Relation to [`party`](#party) record |
 | `abbreviation` | varchar(6) | No | - | A short identifier of channel partner, three capital letters or more |
 | `channel_name` | varchar(45) | No | - | Channel's name |
-| `state` | carchar(15) | No | `Created` | Status of record: `Created`, `Suspended`, `Initial` |
+| `state` | carchar(15) | No | `Created` | State of record: `Created`, `Suspended`, `Initial` |
 | `commission` | double | Yes | `NULL` | Commission of Channel, Travel Agent or Agency |
 | `bp_commission` | double | No | `3.0` | Commission for reservation changed by BookingPal |
 | `funds_holder` | tinyint | No | `0` | Configuration for Channel if it will charge funds for reservation. `0` - is not Funds Holder, funds will charge someone else, `1` - is Funds Holder, will change the funds |
@@ -84,7 +84,7 @@
 | `number_of_payments` | tinyint | Yes | `NULL` | Defines payment type for each product for this PM: `1` - Full payment, `2` - Split payment (one or more payments for one reservation will be processed) |
 | `payment_amount` | double | Yes | `NULL` | First payment amount (flat or percent) that should be changed. Uses if Split payment is enabled |
 | `payment_type` | tinyint | Yes | `NULL` | Type of payment if Split payment was used. `1` - Percentage, `2` - Flat fee, `3` - Nights (Number of nights for split payment) |
-| `state` | varchar(15) | No | `Created` | Status of PM: `Created`, `Suspended`, `Initial` |
+| `state` | varchar(15) | No | `Created` | State of PM: `Created`, `Suspended`, `Initial` |
 | `commission` | double | Yes | `NULL` | Commission of Property manager |
 | `net_rate` | tinyint | No | `0` | Calculation setting to define if commission is included in base price. `0` - Rack rate, `1` - Net rate |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
@@ -95,8 +95,8 @@
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `product` table |
 | `supplier_id` | int | No | - | Relation to [`party`](#party) record. Product owner |
-| `name` | varchar(45) | No | - | Name of product |
-| `state` | varchar(15) | No | `Created` | Status of property: `Created`, `Final`, `Suspended`, `Initial`, `Incomplete` |
+| `name` | varchar(45) | No | - | Name of product or short description |
+| `state` | varchar(15) | No | `Created` | State of property: `Created`, `Final`, `Suspended`, `Initial`, `Incomplete` |
 | `currency` | varchar(3) | No | - | Local currency for this property |
 | `guests` | int | No | `1` | Max guests number for current property |
 | `longitude` | double | Yes | `NULL` | Geometry longitude of the product's location |
@@ -109,14 +109,14 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `price` table |
-| ``|  |  |  |  |
-| ``|  |  |  |  |
-| ``|  |  |  |  |
-| ``|  |  |  |  |
-| ``|  |  |  |  |
-| ``|  |  |  |  |
-| ``|  |  |  |  |
-| ``|  |  |  |  |
+| `entity_type` | varchar(15) | No | - | Type of entity the price is linked (`Product`) |
+| `entity_id` | int | No | - | Relation to [`product`](#product) record, if `Product` is the `entity_type` |
+| `name` | varchar(45) | No | - | Name of price or short description |
+| `state` | varchar(15) | Yes | `Initial` | State of record (`Initial, `Created`, `Final` |
+| `from_date` | date | No | - | From which date price will apply (included) |
+| `to_date` | date | No | - | To which date price will apply (included) |
+| `value` | double | No | - | The selling price per day in the specified currency |
+| `currency` | varchar(3) | No | - | Currency of current price |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### fee
@@ -124,8 +124,17 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `fee` table |
-| ``|  |  |  |  |
-| ``|  |  |  |  |
+| `fee_type` | tinyint | No | - | Type of fee (`General`, `Mandatory`, `Optional`) |
+| `product_id` | int | No | - | Relation to [`product`](#product) record |
+| `name` | varchar(15) | Yes | `NULL` | Name of fee or short description |
+| `state` | varchar(15) | No | `Initial` | State of record (`Initial`, `Created`, `Final`) |
+| `from_date` | date | No | - | From which date fee will be apply (included) |
+| `to_date` | date | No | - | To which date fee will be apply (included) |
+| `tax_type` | tinyint | No | `1` | Is fee taxable or not taxable. `1` - Taxable, `2` - Not taxable |
+| `unit` | tinyint | No | `1` | Defines how fee will be applied. `1` - per stay, `2` - per day, `3` - per person, `4` - per day and per person, `5` - per person extra, `6` - per day and per person extra |
+| `value` | double | No | `0.0` | Amount of fee (percent or flat) |
+| `value_type` | tinyint | No | `1` | Type of fee value. `1` - flat, `2` - percent |
+| `currency` | varchar(3) | No | - | Currency of fee |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### pending_transaction
@@ -133,6 +142,16 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `pending_transaction` table |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### payment_gateway_provider
@@ -140,6 +159,16 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `payment_gateway_provider` table |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### payment_transaction
@@ -147,6 +176,16 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `payment_transaction` table |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 
@@ -155,4 +194,14 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `payment_transaction` table |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
+| `` |  |  |  |  |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |

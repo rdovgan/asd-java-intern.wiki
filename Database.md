@@ -94,6 +94,14 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `product` table |
+| `supplier_id` | int | No | - | Relation to [`party`](#party) record. Product owner |
+| `name` | varchar(45) | No | - | Name of product |
+| `state` | varchar(15) | No | `Created` | Status of property: `Created`, `Final`, `Suspended`, `Initial`, `Incomplete` |
+| `currency` | varchar(3) | No | - | Local currency for this property |
+| `guests` | int | No | `1` | Max guests number for current property |
+| `longitude` | double | Yes | `NULL` | Geometry longitude of the product's location |
+| `latitude` | double | Yes | `NULL` | geometry latitude of the product's location |
+| `physical_address` | varchar(255) | Yes | `NULL` | Detail product's address: street, city, region, postal code, country |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### price
@@ -101,6 +109,14 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `price` table |
+| ``|  |  |  |  |
+| ``|  |  |  |  |
+| ``|  |  |  |  |
+| ``|  |  |  |  |
+| ``|  |  |  |  |
+| ``|  |  |  |  |
+| ``|  |  |  |  |
+| ``|  |  |  |  |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### fee
@@ -108,6 +124,8 @@
 | Column | Type | Allow `NULL` | Default value | Description |
 | ------ | ---- | ------------ | ------------- | ----------- |
 | `id` | int | No | `auto_increment` | ID of `fee` table |
+| ``|  |  |  |  |
+| ``|  |  |  |  |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### pending_transaction

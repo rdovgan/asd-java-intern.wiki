@@ -111,7 +111,7 @@
 | `entity_type` | varchar(15) | No | - | Type of entity the price is linked (`Product`) |
 | `entity_id` | int | No | - | Relation to [`product`](#product) record, if `Product` is the `entity_type` |
 | `name` | varchar(45) | No | - | Name of price or short description |
-| `state` | varchar(15) | Yes | `Initial` | State of record (`Initial, `Created`, `Final` |
+| `state` | varchar(15) | Yes | `Initial` | State of record (`Initial`, `Created`, `Final` |
 | `from_date` | date | No | - | From which date price will apply (included) |
 | `to_date` | date | No | - | To which date price will apply (included) |
 | `value` | double | No | - | The selling price per day in the specified currency |
@@ -145,7 +145,7 @@
 | `partial_iin` | varchar(4) | Yes | `NULL` | Last four digits of processed credit card |
 | `charge_date` | datetime | No | - | Date and time when a payment will be processed by the payment gateway |
 | `charge_amount` | double | No | - | An amount remaining to be charged |
-| `status | varchar(15) | No | - | Status of pending transaction. `1` - Active, Transaction is waiting to be charged; `2` - Pending, Charge was made but not cleared; `3` - Cleared, Charge was made and was cleared; `4` - Failed, Charge was made but failed; `5` - Deleted, Transaction was deleted by Admin; `6` - Canceled, The reservation was canceled by the PMS |
+| `status` | varchar(15) | No | - | Status of pending transaction. `1` - Active, Transaction is waiting to be charged; `2` - Pending, Charge was made but not cleared; `3` - Cleared, Charge was made and was cleared; `4` - Failed, Charge was made but failed; `5` - Deleted, Transaction was deleted by Admin; `6` - Canceled, The reservation was canceled by the PMS |
 | `version` | timestamp | No | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Date when record was updated last time |
 
 ### payment_gateway_provider
@@ -167,7 +167,7 @@
 | `payment_provider` | int | No | - | Relation to [`payment_gateway_provider`](#payment_gateway_provider) record |
 | `created_date` | datetime | No | `CURRENT_TIMESTAMP` | Date and time when this row was created |
 | `reservation_id` | int | No | - | Relation to [`reservation`](#reservation) record |
-| `funds_holder` | tinyint | No | - | FundsHolder setting value at the time when reservation was processed |
+| `funds_holder` | tinyint | No | - | FundsHolder setting value at the time when reservation was processed. `0` - PropertyManager, `1` - BookingPal, `2` - Splitted, `3` - ChannelPartner |
 | `partial_iin` | varchar(4) | Yes | `NULL` | Last four digits of credit card used on payment processing |
 | `status` | varchar(15) | No | - | Status of payment processing from Gateway provider: (`Failed`, `Accepted`, `Declined`, `Confirmed`) |
 | `message` | varchar(1000) | Yes | `NULL` | Message from Gateway provider |

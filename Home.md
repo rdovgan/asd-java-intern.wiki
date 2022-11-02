@@ -1,3 +1,3 @@
 Documentation asd-java-intern
 
-[Database](#Database)
+[Database](https://github.com/rdovgan/asd-java-intern/wiki/Database)

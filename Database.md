@@ -1,6 +1,5 @@
 ## Database structure
 
-[archive_price](#archive_price)
 
 ### reservation
 

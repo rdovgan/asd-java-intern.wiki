@@ -1,5 +1,7 @@
 ## Database structure
 
+![DB Scheme](https://github.com/rdovgan/asd-java-intern/blob/master/data/interns%20db.png)
+
 
 ### reservation
 
